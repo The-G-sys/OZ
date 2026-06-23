@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L'ŒIL DE ZAMBÉ — Photographe Professionnel</title>
+    <meta name="description" content="L'ŒIL DE ZAMBÉ — Photographe professionnel. Concerts, mariages, shootings artistiques et événementiel. Capturer l'invisible, immortaliser l'instant." />
+
+    <!-- ============================================= -->
+    <!-- POLICES GOOGLE : Serif élégant + Sans-serif   -->
+    <!-- ============================================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- ============================================= -->
+    <!-- TAILWIND CSS via CDN                          -->
+    <!-- ============================================= -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configuration Tailwind personnalisée
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Palette "Cinematic Luxury"
+                        noir: '#080808',
+                        noirProfond: '#050505',
+                        argent: '#d4d4d8',
+                        orAttenue: '#c9a961',
+                        grisTexte: '#a8a8a8',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 1.2s ease-out forwards',
+                        'slide-up': 'slideUp 1s ease-out forwards',
+                        'blink': 'blink 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.4' },
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- ============================================= -->
+    <!-- STYLES PERSONNALISÉS                          -->
+    <!-- ============================================= -->
+    <style>
+        /* Scrollbar discrète et élégante */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #080808; }
+        ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c9a961; }
+
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #080808;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Effet glassmorphism pour la navigation */
+        .glass-nav {
+            background-color: rgba(8, 8, 8, 0.65);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Titre hero asymétrique */
+        .hero-title span.line-1 { font-size: clamp(2.5rem, 7vw, 6.5rem); }
+        .hero-title span.line-2 { font-size: clamp(3rem, 9vw, 8.5rem); font-style: italic; }
+
+        /* Animation d'apparition des cartes filtrées */
+        .album-card {
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .album-card.hidden-filter {
+            opacity: 0;
+            transform: scale(0.92);
+            pointer-events: none;
+            position: absolute;
+            visibility: hidden;
+        }
+        .album-card.visible {
+            opacity: 1;
+            transform: scale(1);
+            visibility: visible;
+            position: relative;
+        }
+
+        /* Hover sur les cartes d'album */
+        .album-card .album-img {
+            transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .album-card:hover .album-img {
+            transform: scale(1.08);
+        }
+        .album-card .album-overlay {
+            transition: opacity 0.5s ease;
+        }
+        .album-card:hover .album-overlay {
+            opacity: 1;
+        }
+
+        /* Bouton filtre actif */
+        .filter-btn.active {
+            color: #c9a961;
+            border-color: #c9a961;
+        }
+
+        /* Lien social clignotant */
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        .social-icon:hover {
+            color: #c9a961;
+            transform: translateY(-2px);
+        }
+        .social-icon svg {
+            animation: blink 2.5s ease-in-out infinite;
+        }
+
+        /* Ligne dorée décorative */
+        .gold-line {
+            background: linear-gradient(90deg, transparent, #c9a961, transparent);
+            height: 1px;
+        }
+
+        /* Input focus élégant */
+        .form-input:focus {
+            outline: none;
+            border-color: #c9a961;
+            box-shadow: 0 0 0 1px rgba(201, 169, 97, 0.2);
+        }
+
+        /* Animation de chargement hero */
+        .hero-image {
+            animation: slowZoom 20s ease-in-out infinite alternate;
+        }
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Gradient overlay hero */
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(8,8,8,0.4) 0%, rgba(8,8,8,0.7) 60%, #080808 100%);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-orAttenue selection:text-noir">
+
+    <!-- ============================================= -->
+    <!-- NAVIGATION FIXE - GLASSMORPHISM               -->
+    <!-- ============================================= -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 py-5 flex items-center justify-between">
+            
+            <!-- Logo / Marque -->
+            <a href="#accueil" class="group flex items-center gap-2">
+                <span class="font-serif text-xl md:text-2xl tracking-[0.25em] text-white uppercase leading-none">
+                    L'Œil de Zambé
+                </span>
+                <span class="hidden md:block w-8 h-px bg-orAttenue opacity-60 group-hover:w-12 transition-all duration-500"></span>
+            </a>
+
+            <!-- Liens de navigation desktop -->
+            <ul class="hidden lg:flex items-center gap-10 text-sm tracking-widest uppercase text-argent/80">
+                <li><a href="#portfolio" class="hover:text-white transition-colors duration-300 relative group">
+                    Portfolio
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-orAttenue group-hover:w-full transition-all duration-500"></span>
+                </a></li>
+                <li><a href="#prestations" class="hover:text-white transition-colors duration-300 relative group">
+                    Prestations
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-orAttenue group-hover:w-full transition-all duration-500"></span>
+                </a></li>
+                <li><a href="#apropos" class="hover:text-white transition-colors duration-300 relative group">
+                    À Propos
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-orAttenue group-hover:w-full transition-all duration-500"></span>
+                </a></li>
+                <li><a href="#contact" class="hover:text-white transition-colors duration-300 relative group">
+                    Contact
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-orAttenue group-hover:w-full transition-all duration-500"></span>
+                </a></li>
+            </ul>
+
+            <!-- Icônes réseaux sociaux -->
+            <div class="flex items-center gap-5">
+                <!-- Instagram -->
+                <a href="#" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon text-argent/70">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+
+                <!-- ✅ FACEBOOK AJOUTÉ ICI -->
+                <a href="https://www.facebook.com/profile.php?id=61578332787049" target="_blank" rel="noopener" aria-label="Facebook" class="social-icon text-argent/70">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+
+                <!-- YouTube -->
+                <a href="#" target="_blank" rel="noopener" aria-label="YouTube" class="social-icon text-argent/70">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                        <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                    </svg>
+                </a>
+
+                <!-- Behance -->
+                <a href="#" target="_blank" rel="noopener" aria-label="Behance" class="social-icon text-argent/70">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7.8 11.4H4.7v-3h3.1c1.1 0 2 .6 2 1.5 0 1-.9 1.5-2 1.5zm-.2 5.1H4.7v-3.2h2.9c1.3 0 2.2.6 2.2 1.6 0 1-1 1.6-2.2 1.6zm6.7-4.3c-.5-.5-1.2-.8-2-.8-1.7 0-2.9 1.2-2.9 2.9 0 1.7 1.2 2.9 2.9 2.9.9 0 1.7-.4 2.2-1h1.6c-.7 1.5-2.1 2.5-3.8 2.5-2.4 0-4.3-1.9-4.3-4.4s1.9-4.4 4.3-4.4c1.6 0 3 .9 3.7 2.3h-1.7zm4.5-3.7h-4.3v1.3h4.3V8.5zm2.1 5.2c0-1.6-1-2.9-2.7-2.9-1.7 0-2.8 1.3-2.8 2.9 0 1.6 1.1 2.9 2.8 2.9 1.2 0 2.1-.6 2.5-1.6h-1.4c-.2.3-.6.5-1.1.5-.8 0-1.3-.5-1.4-1.2h4.1v-.6zm-4-.5c.1-.7.6-1.2 1.3-1.2.7 0 1.2.5 1.3 1.2h-2.6z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================= -->
+    <!-- HERO SECTION - IMPACT VISUEL                  -->
+    <!-- ============================================= -->
+    <section id="accueil" class="relative h-screen w-full overflow-hidden flex items-center justify-center">
+        
+        <!-- Image de fond (placeholder) -->
+        <!-- 🔁 REMPLACEZ l'URL ci-dessous par votre image hero -->
+        <div class="absolute inset-0 hero-image">
+            <img 
+                src="https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?auto=format&fit=crop&w=2000&q=80" 
+                alt="Photographie cinématique" 
+                class="w-full h-full object-cover"
+            />
+        </div>
+
+        <!-- Overlay sombre -->
+        <div class="absolute inset-0 hero-gradient"></div>
+
+        <!-- Grain cinématique subtil -->
+        <div class="absolute inset-0 opacity-[0.04] mix-blend-overlay pointer-events-none" 
+             style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/></svg>');">
+        </div>
+
+        <!-- Contenu hero -->
+        <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-10 w-full">
+            
+            <!-- Petit label en haut -->
+            <div class="flex items-center gap-3 mb-8 animate-fade-in">
+                <span class="w-12 h-px bg-orAttenue"></span>
+                <span class="text-xs tracking-[0.4em] uppercase text-argent/80">Photographe Professionnel</span>
+            </div>
+
+            <!-- Titre asymétrique massif -->
+            <h1 class="hero-title font-serif font-light text-white leading-[0.95] mb-10">
+                <span class="line-1 block animate-slide-up">Capturer l'invisible,</span>
+                <span class="line-2 block pl-8 md:pl-20 animate-slide-up" style="animation-delay: 0.2s; opacity: 0;">
+                    immortaliser
+                </span>
+                <span class="line-1 block text-orAttenue animate-slide-up" style="animation-delay: 0.4s; opacity: 0;">
+                    l'instant.
+                </span>
+            </h1>
+
+            <!-- Sous-titre + CTA -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 animate-fade-in" style="animation-delay: 0.8s; opacity: 0;">
+                <p class="max-w-md text-argent/70 font-light leading-relaxed">
+                    Un regard singulier sur les émotions, les scènes et les instants qui méritent d'être éternels.
+                </p>
+                <a href="#portfolio" class="group inline-flex items-center gap-4 border border-white/30 hover:border-orAttenue hover:text-orAttenue px-8 py-4 text-sm tracking-[0.3em] uppercase transition-all duration-500">
+                    <span>Explorer les galeries</span>
+                    <svg class="w-4 h-4 group-hover:translate-x-2 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Indicateur scroll -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 animate-fade-in" style="animation-delay: 1.2s; opacity: 0;">
+            <span class="text-[10px] tracking-[0.4em] uppercase text-argent/50">Scroll</span>
+            <div class="w-px h-12 bg-gradient-to-b from-orAttenue to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- PORTFOLIO - GALERIE FILTRABLE                 -->
+    <!-- ============================================= -->
+    <section id="portfolio" class="py-24 md:py-36 px-6 md:px-10">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- En-tête de section -->
+            <div class="mb-16 md:mb-24">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="text-xs tracking-[0.4em] uppercase text-orAttenue">01 — Portfolio</span>
+                    <span class="flex-1 h-px bg-white/10 max-w-[100px]"></span>
+                </div>
+                <h2 class="font-serif text-5xl md:text-7xl font-light text-white leading-tight">
+                    Histoires <em class="text-orAttenue">visuelles</em>
+                </h2>
+            </div>
+
+            <!-- Barre de filtres -->
+            <div class="flex flex-wrap gap-3 md:gap-6 mb-12 md:mb-16 border-b border-white/10 pb-6">
+                <button class="filter-btn active text-xs md:text-sm tracking-[0.3em] uppercase pb-2 border-b-2 border-transparent hover:text-orAttenue transition-all duration-300" data-filter="all">Tous</button>
+                <button class="filter-btn text-xs md:text-sm tracking-[0.3em] uppercase pb-2 border-b-2 border-transparent hover:text-orAttenue transition-all duration-300" data-filter="concerts">Concerts & Scène</button>
+                <button class="filter-btn text-xs md:text-sm tracking-[0.3em] uppercase pb-2 border-b-2 border-transparent hover:text-orAttenue transition-all duration-300" data-filter="mariages">Mariages</button>
+                <button class="filter-btn text-xs md:text-sm tracking-[0.3em] uppercase pb-2 border-b-2 border-transparent hover:text-orAttenue transition-all duration-300" data-filter="artistique">Shootings Artistiques</button>
+                <button class="filter-btn text-xs md:text-sm tracking-[0.3em] uppercase pb-2 border-b-2 border-transparent hover:text-orAttenue transition-all duration-300" data-filter="evenementiel">Événementiel</button>
+            </div>
+
+            <!-- ============================================= -->
+            <!-- GRILLE BENTO DES ALBUMS                       -->
+            <!-- 🔁 REMPLACEZ les URLs d'images par vos photos -->
+            <!-- ============================================= -->
+            <div id="album-grid" class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[280px] md:auto-rows-[320px]">
+
+                <!-- ALBUM 1 — Concerts (grand format) -->
+                <article class="album-card visible group relative overflow-hidden cursor-pointer md:col-span-2 md:row-span-2" data-category="concerts">
+                    <img src="images/Concerts & Scène/naza.jfif" alt="Concerts & Scène" class="album-img absolute inset-0 w-full h-full object-cover" />
+                    <div class="album-overlay absolute inset-0 bg-gradient-to-t from-noir via-noir/40 to-transparent opacity-60"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <span class="text-[10px] tracking-[0.4em] uppercase text-orAttenue mb-2">Concerts & Scène</span>
+                        <h3 class="font-serif text-3xl md:text-4xl text-white mb-4">Éclats de Scène</h3>
+                        <span class="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-white group-hover:text-orAttenue transition-colors">
+                            Découvrir l'album
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- ALBUM 2 — Mariages -->
+                <article class="album-card visible group relative overflow-hidden cursor-pointer" data-category="mariages">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Mariages" class="album-img absolute inset-0 w-full h-full object-cover" />
+                    <div class="album-overlay absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-transparent opacity-60"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <span class="text-[10px] tracking-[0.4em] uppercase text-orAttenue mb-2">Mariages</span>
+                        <h3 class="font-serif text-2xl text-white mb-3">Promesses Éternelles</h3>
+                        <span class="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-white group-hover:text-orAttenue transition-colors">
+                            Découvrir
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- ALBUM 3 — Artistique -->
+                <article class="album-card visible group relative overflow-hidden cursor-pointer" data-category="artistique">
+                    <img src="images/Shootings Artistiques/712444964_122171920250944426_2459718995386740795_n.jpg" alt="Shootings Artistiques" class="album-img absolute inset-0 w-full h-full object-cover" />
+                    <div class="album-overlay absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-transparent opacity-60"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <span class="text-[10px] tracking-[0.4em] uppercase text-orAttenue mb-2">Shootings Artistiques</span>
+                        <h3 class="font-serif text-2xl text-white mb-3">Silhouettes</h3>
+                        <span class="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-white group-hover:text-orAttenue transition-colors">
+                            Découvrir
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- ALBUM 4 — Événementiel -->
+                <article class="album-card visible group relative overflow-hidden cursor-pointer md:col-span-2" data-category="evenementiel">
+                   
+                    <img src="images/Événementiel/tinified/Lady.jfif" alt="Événementiel" class="album-img absolute inset-0 w-full h-full object-cover" />
+                    <div class="album-overlay absolute inset-0 bg-gradient-to-t from-noir via-noir/40 to-transparent opacity-60"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <span class="text-[10px] tracking-[0.4em] uppercase text-orAttenue mb-2">Événementiel</span>
+                        <h3 class="font-serif text-3xl text-white mb-3">Soirées d'Exception</h3>
+                        <span class="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-white group-hover:text-orAttenue transition-colors">
+                            Découvrir l'album
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- ALBUM 5 — Concerts -->
+                <article class="album-card visible group relative overflow-hidden cursor-pointer" data-category="concerts">
+                    <img src="Images/Concerts & Scène/689457892_122168200904944426_177756547588505783_n.jpg" alt="Concert" class="album-img absolute inset-0 w-full h-full object-cover" />
+                    <div class="album-overlay absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-transparent opacity-60"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <span class="text-[10px] tracking-[0.4em] uppercase text-orAttenue mb-2">Concerts & Scène</span>
+                        <h3 class="font-serif text-2xl text-white mb-3">Lumières Nocturnes</h3>
+                        <span class="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-white group-hover:text-orAttenue transition-colors">
+                            Découvrir
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- ALBUM 6 — Mariages (grand format) -->
+                <article class="album-card visible group relative overflow-hidden cursor-pointer md:col-span-2 md:row-span-2" data-category="mariages">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80" alt="Mariage" class="album-img absolute inset-0 w-full h-full object-cover" />
+                    <div class="album-overlay absolute inset-0 bg-gradient-to-t from-noir via-noir/40 to-transparent opacity-60"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <span class="text-[10px] tracking-[0.4em] uppercase text-orAttenue mb-2">Mariages</span>
+                        <h3 class="font-serif text-3xl md:text-4xl text-white mb-4">L'Instant Sacré</h3>
+                        <span class="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-white group-hover:text-orAttenue transition-colors">
+                            Découvrir l'album
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- ALBUM 7 — Artistique -->
+                <article class="album-card visible group relative overflow-hidden cursor-pointer" data-category="artistique">
+                    <img src="images/Shootings Artistiques/693911854_122168936204944426_344110893210594825_n.jpg" alt="Artistique" class="album-img absolute inset-0 w-full h-full object-cover" />
+                    <div class="album-overlay absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-transparent opacity-60"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <span class="text-[10px] tracking-[0.4em] uppercase text-orAttenue mb-2">Shootings Artistiques</span>
+                        <h3 class="font-serif text-2xl text-white mb-3">Regards</h3>
+                        <span class="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-white group-hover:text-orAttenue transition-colors">
+                            Découvrir
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- ALBUM 8 — Événementiel -->
+                <article class="album-card visible group relative overflow-hidden cursor-pointer" data-category="evenementiel">
+                    <img src="images/Événementiel/tinified/roselyne.jpg" alt="Événementiel" class="album-img absolute inset-0 w-full h-full object-cover" />
+                    <div class="album-overlay absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-transparent opacity-60"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <span class="text-[10px] tracking-[0.4em] uppercase text-orAttenue mb-2">Événementiel</span>
+                        <h3 class="font-serif text-2xl text-white mb-3">Gala Nocturne</h3>
+                        <span class="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-white group-hover:text-orAttenue transition-colors">
+                            Découvrir
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- ALBUM 8 — Autres -->
+                <article class="album-card visible group relative overflow-hidden cursor-pointer" data-category="Autres">
+                    <img src="images/Shootings Artistiques/690650340_122168185844944426_4084791733365102385_n.jpg" alt="Autres" class="album-img absolute inset-0 w-full h-full object-cover" />
+                    <div class="album-overlay absolute inset-0 bg-gradient-to-t from-noir via-noir/30 to-transparent opacity-60"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <span class="text-[10px] tracking-[0.4em] uppercase text-orAttenue mb-2">Autres</span>
+                        <h3 class="font-serif text-2xl text-white mb-3">Gala Nocturne</h3>
+                        <span class="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-white group-hover:text-orAttenue transition-colors">
+                            Découvrir
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </div>
+                </article>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SECTION PRESTATIONS                           -->
+    <!-- ============================================= -->
+    <section id="prestations" class="py-24 md:py-36 px-6 md:px-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- En-tête de section -->
+            <div class="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="text-xs tracking-[0.4em] uppercase text-orAttenue">02 — Prestations</span>
+                        <span class="flex-1 h-px bg-white/10 max-w-[100px]"></span>
+                    </div>
+                    <h2 class="font-serif text-5xl md:text-7xl font-light text-white leading-tight">
+                        Autres <em class="text-orAttenue">activités</em>
+                    </h2>
+                </div>
+                <p class="max-w-md text-argent/70 font-light leading-relaxed">
+                    Au-delà de la photographie, L'Œil de Zambé propose une palette de services créatifs pour donner vie à vos projets les plus ambitieux.
+                </p>
+            </div>
+
+            <!-- Grille de prestations -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                
+                <!-- PRESTATION 1 -->
+                <div class="group relative p-8 md:p-10 border border-white/10 hover:border-orAttenue/40 transition-all duration-500 bg-gradient-to-br from-white/[0.02] to-transparent">
+                    <div class="flex items-center justify-between mb-8">
+                        <span class="font-serif text-5xl text-orAttenue/40 group-hover:text-orAttenue transition-colors duration-500"></span>
+                        <svg class="w-8 h-8 text-argent/40 group-hover:text-orAttenue group-hover:rotate-45 transition-all duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl md:text-3xl text-white mb-4 leading-tight">Réalisation de clips vidéo</h3>
+                    <p class="text-argent/60 font-light leading-relaxed mb-8">
+                        Direction, tournage et montage de clips musicaux et vidéos promotionnelles avec une esthétique cinématographique soignée.
+                    </p>
+                    <span class="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-orAttenue opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        En savoir plus
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </span>
+                </div>
+
+                <!-- PRESTATION 2 -->
+                <div class="group relative p-8 md:p-10 border border-white/10 hover:border-orAttenue/40 transition-all duration-500 bg-gradient-to-br from-white/[0.02] to-transparent">
+                    <div class="flex items-center justify-between mb-8">
+                        <span class="font-serif text-5xl text-orAttenue/40 group-hover:text-orAttenue transition-colors duration-500"></span>
+                        <svg class="w-8 h-8 text-argent/40 group-hover:text-orAttenue group-hover:rotate-45 transition-all duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl md:text-3xl text-white mb-4 leading-tight">Direction artistique</h3>
+                    <p class="text-argent/60 font-light leading-relaxed mb-8">
+                        Conception et supervision de l'identité visuelle de vos projets : moodboards, casting, stylisme et post-production.
+                    </p>
+                    <span class="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-orAttenue opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        En savoir plus
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </span>
+                </div>
+
+                <!-- PRESTATION 3 -->
+                <div class="group relative p-8 md:p-10 border border-white/10 hover:border-orAttenue/40 transition-all duration-500 bg-gradient-to-br from-white/[0.02] to-transparent">
+                    <div class="flex items-center justify-between mb-8">
+                        <span class="font-serif text-5xl text-orAttenue/40 group-hover:text-orAttenue transition-colors duration-500"></span>
+                        <svg class="w-8 h-8 text-argent/40 group-hover:text-orAttenue group-hover:rotate-45 transition-all duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl md:text-3xl text-white mb-4 leading-tight">Tirages d'art numérotés</h3>
+                    <p class="text-argent/60 font-light leading-relaxed mb-8">
+                        Acquisition d'œuvres originales, tirages limités et signés sur papiers d'exception. Pièces uniques pour collectionneurs.
+                    </p>
+                    <span class="inline-flex items-center gap-2 text-xs tracking-[0.3em] uppercase text-orAttenue opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        Voir la collection
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SECTION À PROPOS                              -->
+    <!-- ============================================= -->
+    <section id="apropos" class="py-24 md:py-36 px-6 md:px-10 border-t border-white/5 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Image -->
+            <div class="relative">
+                <!--  REMPLACEZ par votre photo de portrait -->
+                <img src="images/Concerts & Scène/zb - Copie.jpg" alt="Portrait du photographe" class="w-full h-[500px] md:h-[650px] object-cover grayscale hover:grayscale-0 transition-all duration-1000" />
+                <div class="absolute -bottom-6 -right-6 md:-bottom-10 md:-right-10 border border-orAttenue/40 w-full h-full -z-10"></div>
+            </div>
+
+            <!-- Texte -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="text-xs tracking-[0.4em] uppercase text-orAttenue">03 — À Propos</span>
+                    <span class="flex-1 h-px bg-white/10 max-w-[100px]"></span>
+                </div>
+                <h2 class="font-serif text-5xl md:text-6xl font-light text-white leading-tight mb-8">
+                    Un regard,<br/>
+                    <em class="text-orAttenue">une signature.</em>
+                </h2>
+                <div class="space-y-6 text-argent/70 font-light leading-relaxed">
+                    <p>
+                        Derrière L'Œil de Zambé se cache une obsession : capturer ce qui échappe au regard ordinaire. La lumière qui glisse, l'émotion qui surgit, l'instant qui bascule dans l'éternité.
+                    </p>
+                    <p>
+                        Depuis plusieurs années, je parcours scènes de concert, cérémonies intimes et plateaux créatifs avec la même exigence — celle du détail juste, du cadre pensé, de l'histoire qui se raconte d'elle-même.
+                    </p>
+                    <p class="text-white">
+                        Chaque image est une invitation à ralentir. À regarder. À ressentir.
+                    </p>
+                </div>
+
+                <!-- Statistiques -->
+                <div class="grid grid-cols-3 gap-8 mt-12 pt-12 border-t border-white/10">
+                    <div>
+                        <div class="font-serif text-4xl md:text-5xl text-orAttenue mb-2"></div>
+                        <div class="text-xs tracking-[0.2em] uppercase text-argent/60"></div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-4xl md:text-5xl text-orAttenue mb-2"></div>
+                        <div class="text-xs tracking-[0.2em] uppercase text-argent/60"></div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-4xl md:text-5xl text-orAttenue mb-2"></div>
+                        <div class="text-xs tracking-[0.2em] uppercase text-argent/60"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SECTION CONTACT & RÉSEAUX SOCIAUX             -->
+    <!-- ============================================= -->
+    <section id="contact" class="py-24 md:py-36 px-6 md:px-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- En-tête de section -->
+            <div class="mb-16 md:mb-24 text-center max-w-3xl mx-auto">
+                <div class="flex items-center justify-center gap-3 mb-6">
+                    <span class="flex-1 h-px bg-white/10 max-w-[100px]"></span>
+                    <span class="text-xs tracking-[0.4em] uppercase text-orAttenue">04 — Contact</span>
+                    <span class="flex-1 h-px bg-white/10 max-w-[100px]"></span>
+                </div>
+                <h2 class="font-serif text-5xl md:text-7xl font-light text-white leading-tight mb-6">
+                    Écrivons <em class="text-orAttenue">ensemble</em>
+                </h2>
+                <p class="text-argent/70 font-light leading-relaxed">
+                    Un projet, une idée, une collaboration ? Parlez-moi de votre vision.
+                </p>
+            </div>
+
+            <!-- Grille Contact + Réseaux -->
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
+                
+                <!-- FORMULAIRE DE CONTACT -->
+                <form class="lg:col-span-3 space-y-6" onsubmit="handleSubmit(event)">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Champ Nom -->
+                        <div class="group">
+                            <label class="block text-xs tracking-[0.3em] uppercase text-argent/60 mb-3">Nom complet</label>
+                            <input type="text" required class="form-input w-full bg-transparent border-b border-white/20 py-3 text-white font-light focus:border-orAttenue transition-all duration-300" placeholder="Votre nom" />
+                        </div>
+                        <!-- Champ Email -->
+                        <div class="group">
+                            <label class="block text-xs tracking-[0.3em] uppercase text-argent/60 mb-3">Email</label>
+                            <input type="email" required class="form-input w-full bg-transparent border-b border-white/20 py-3 text-white font-light focus:border-orAttenue transition-all duration-300" placeholder="vous@exemple.com" />
+                        </div>
+                    </div>
+
+                    <!-- Menu déroulant Type de projet -->
+                    <div class="group">
+                        <label class="block text-xs tracking-[0.3em] uppercase text-argent/60 mb-3">Type de projet</label>
+                        <select required class="form-input w-full bg-transparent border-b border-white/20 py-3 text-white font-light focus:border-orAttenue transition-all duration-300 appearance-none cursor-pointer" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23c9a961%22 stroke-width=%222%22><polyline points=%226 9 12 15 18 9%22/></svg>'); background-repeat: no-repeat; background-position: right center;">
+                            <option value="" class="bg-noir">— Sélectionnez une catégorie —</option>
+                            <option value="mariage" class="bg-noir">Mariage</option>
+                            <option value="concert" class="bg-noir">Concert & Scène</option>
+                            <option value="shooting" class="bg-noir">Shooting Artistique</option>
+                            <option value="evenementiel" class="bg-noir">Événementiel</option>
+                            <option value="video" class="bg-noir">Réalisation vidéo / Clip</option>
+                            <option value="direction" class="bg-noir">Direction artistique</option>
+                            <option value="tirage" class="bg-noir">Acquisition de tirage d'art</option>
+                            <option value="autre" class="bg-noir">Autre projet</option>
+                        </select>
+                    </div>
+
+                    <!-- Champ Message -->
+                    <div class="group">
+                        <label class="block text-xs tracking-[0.3em] uppercase text-argent/60 mb-3">Votre message</label>
+                        <textarea required rows="5" class="form-input w-full bg-transparent border-b border-white/20 py-3 text-white font-light focus:border-orAttenue transition-all duration-300 resize-none" placeholder="Parlez-moi de votre projet..."></textarea>
+                    </div>
+
+                    <!-- Bouton d'envoi -->
+                    <button type="submit" class="group inline-flex items-center gap-4 border border-orAttenue text-orAttenue hover:bg-orAttenue hover:text-noir px-10 py-4 text-sm tracking-[0.3em] uppercase transition-all duration-500 mt-4">
+                        <span>Envoyer le message</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-2 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- BLOC RÉSEAUX SOCIAUX -->
+                <div class="lg:col-span-2">
+                    <div class="border border-white/10 p-8 md:p-10 bg-gradient-to-br from-white/[0.02] to-transparent h-full">
+                        <h3 class="font-serif text-3xl text-white mb-3">Suivez l'aventure</h3>
+                        <p class="text-argent/60 font-light mb-10 text-sm leading-relaxed">
+                            Backstages, making-of, nouvelles séries et coulisses de chaque projet.
+                        </p>
+
+                        <div class="space-y-6">
+                            <!-- Instagram -->
+                            <a href="#" target="_blank" class="group flex items-center justify-between py-4 border-b border-white/10 hover:border-orAttenue/40 transition-all duration-300">
+                                <div class="flex items-center gap-4">
+                                    <span class="text-orAttenue text-xl">↳</span>
+                                    <div>
+                                        <div class="text-white group-hover:text-orAttenue transition-colors">Instagram</div>
+                                        <div class="text-xs text-argent/50 tracking-wider">Backstage & quotidien</div>
+                                    </div>
+                                </div>
+                                <svg class="w-4 h-4 text-argent/40 group-hover:text-orAttenue group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+
+    
+
+                    
+
+                            <!-- FACEBOOK AJOUTÉ ICI -->
+                            <a href="https://www.facebook.com/profile.php?id=61578332787049" target="_blank" class="group flex items-center justify-between py-4 border-b border-white/10 hover:border-orAttenue/40 transition-all duration-300">
+                                <div class="flex items-center gap-4">
+                                    <span class="text-orAttenue text-xl">↳</span>
+                                    <div>
+                                        <div class="text-white group-hover:text-orAttenue transition-colors">Facebook</div>
+                                        <div class="text-xs text-argent/50 tracking-wider">Actualités & événements</div>
+                                    </div>
+                                </div>
+                                <svg class="w-4 h-4 text-argent/40 group-hover:text-orAttenue group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+
+                            <!--  WHATSAPP AJOUTÉ ICI -->
+                            <a href="https://wa.me/2250779245033?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20photo%20avec%20L%27%C5%92il%20de%20Zamb%C3%A9." target="_blank" class="group flex items-center justify-between py-4 border-b border-white/10 hover:border-orAttenue/40 transition-all duration-300">
+                                <div class="flex items-center gap-4">
+                                    <span class="text-orAttenue text-xl">↳</span>
+                                    <div>
+                                        <div class="text-white group-hover:text-orAttenue transition-colors">WhatsApp</div>
+                                        <div class="text-xs text-argent/50 tracking-wider">+225 07 79 24 50 33</div>
+                                    </div>
+                                </div>
+                                <svg class="w-4 h-4 text-argent/40 group-hover:text-orAttenue group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+
+                            <!-- Email direct -->
+                            <a href="mailto:alexandrekipre1115@gmail.com" class="group flex items-center justify-between py-4">
+                                <div class="flex items-center gap-4">
+                                    <span class="text-orAttenue text-xl">↳</span>
+                                    <div>
+                                        <div class="text-white group-hover:text-orAttenue transition-colors">Email direct</div>
+                                        <div class="text-xs text-argent/50 tracking-wider">alexandrekipre1115@gmail.com</div>
+                                    </div>
+                                </div>
+                                <svg class="w-4 h-4 text-argent/40 group-hover:text-orAttenue group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- FOOTER                                        -->
+    <!-- ============================================= -->
+    <footer class="border-t border-white/5 py-10 px-6 md:px-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-xs tracking-[0.3em] uppercase text-argent/50">
+                © 2026 L'Œil de Zambé. Tous droits réservés.
+            </p>
+            <p class="text-xs tracking-wider text-argent/40 italic font-serif">
+                "Capturer l'invisible, immortaliser l'instant."
+            </p>
+        </div>
+    </footer>
+
+    <!--  BOUTON WHATSAPP FLOTTANT AJOUTÉ ICI -->
+    <a href="https://wa.me/2250779245033?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20photo%20avec%20L%27%C5%92il%20de%20Zamb%C3%A9." 
+       target="_blank" 
+       rel="noopener"
+       aria-label="Contacter via WhatsApp"
+       class="fixed bottom-6 right-6 z-40 group flex items-center gap-3 bg-[#25D366] hover:bg-[#1ebe57] text-white px-5 py-3 rounded-full shadow-2xl shadow-[#25D366]/20 transition-all duration-500 hover:scale-105">
+        
+        <!-- Icône WhatsApp -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        
+        <!-- Texte (visible sur desktop) -->
+        <span class="hidden md:block text-xs tracking-[0.2em] uppercase font-medium">Discutons</span>
+    </a>
+
+    <!-- ============================================= -->
+    <!-- SCRIPT JAVASCRIPT - FILTRAGE DE LA GALERIE    -->
+    <!-- ============================================= -->
+    <script>
+        // ============================================
+        // 1. FILTRAGE DYNAMIQUE DES ALBUMS
+        // ============================================
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const albumCards = document.querySelectorAll('.album-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Mise à jour du bouton actif
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+
+                // Animation de fondu sur chaque carte
+                albumCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+
+                    if (filter === 'all' || category === filter) {
+                        // Afficher la carte
+                        card.classList.remove('hidden-filter');
+                        card.classList.add('visible');
+                    } else {
+                        // Masquer la carte avec animation
+                        card.classList.remove('visible');
+                        card.classList.add('hidden-filter');
+                    }
+                });
+            });
+        });
+
+        // ============================================
+        // 2. NAVIGATION - EFFET AU SCROLL
+        // ============================================
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.backgroundColor = 'rgba(5, 5, 5, 0.85)';
+                nav.style.padding = '0';
+            } else {
+                nav.style.backgroundColor = 'rgba(8, 8, 8, 0.65)';
+                nav.style.padding = '';
+            }
+        });
+
+        // ============================================
+        // 3. GESTION DU FORMULAIRE DE CONTACT
+        // ============================================
+        function handleSubmit(event) {
+            event.preventDefault();
+            const button = event.target.querySelector('button[type="submit"]');
+            const originalContent = button.innerHTML;
+            
+            // Feedback visuel
+            button.innerHTML = `
+                <span>Message envoyé ✓</span>
+            `;
+            button.classList.add('bg-orAttenue', 'text-noir');
+            
+            // Reset après 3 secondes
+            setTimeout(() => {
+                button.innerHTML = originalContent;
+                button.classList.remove('bg-orAttenue', 'text-noir');
+                event.target.reset();
+            }, 3000);
+        }
+
+        // ============================================
+        // 4. ANIMATION AU SCROLL (Intersection Observer)
+        // ============================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observation des sections
+        document.querySelectorAll('section > div').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 1s ease, transform 1s ease';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
